@@ -49,3 +49,12 @@ logs/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# --- Modelo de IA local (baixados pelo usuario) ---
+src/jarvis/ui/visuais/__pycache__/
+src/jarvis/.cache/
+*.onnx
+*.bin
+*.gguf
+memoria.json
+*.json~

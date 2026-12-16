@@ -33,6 +33,7 @@ CHAVE_EMAIL = "email"
 CHAVE_OUTROS_DRIVES = "outros_drives"
 CHAVE_DIA_A_DIA = "dia_a_dia"
 CHAVE_TELA = "tela"
+CHAVE_MENSAGENS = "mensagens"
 
 # Niveis de Arquivos, do menor para o maior (cada um inclui os anteriores).
 NIVEIS_ARQUIVOS: tuple[str, ...] = ("nenhum", "ler", "ler_gravar", "ler_gravar_excluir")
@@ -43,6 +44,7 @@ CHAVES_BOOL: tuple[str, ...] = (
     CHAVE_OUTROS_DRIVES,
     CHAVE_DIA_A_DIA,
     CHAVE_TELA,
+    CHAVE_MENSAGENS,
 )
 CHAVES: tuple[str, ...] = (CHAVE_ARQUIVOS, *CHAVES_BOOL)
 
@@ -55,6 +57,7 @@ PADRAO: Mapping[str, Any] = types.MappingProxyType(
         CHAVE_OUTROS_DRIVES: False,
         CHAVE_DIA_A_DIA: False,
         CHAVE_TELA: False,
+        CHAVE_MENSAGENS: False,
     }
 )
 
@@ -103,6 +106,14 @@ EXIGENCIAS: Mapping[str, tuple[str, Any] | None] = types.MappingProxyType(
         "control_media": (CHAVE_DIA_A_DIA, True),
         # tela (so quando o senhor pede; nada e gravado)
         "look_at_screen": (CHAVE_TELA, True),
+        # ferramentas extras
+        "calendario_proximos": (CHAVE_DIA_A_DIA, True),
+        "ajustar_brilho": (CHAVE_DIA_A_DIA, True),
+        "capturar_tela": (CHAVE_TELA, True),
+        "info_sistema": None,  # sempre liberada (como current_time)
+        # mensagens
+        "whatsapp_preparar": (CHAVE_MENSAGENS, True),
+        "telegram_enviar": (CHAVE_MENSAGENS, True),
     }
 )
 
@@ -136,6 +147,12 @@ NOMES_AMIGAVEIS: Mapping[str, str] = types.MappingProxyType(
         "change_volume": "mudar o volume do computador",
         "control_media": "controlar a música",
         "look_at_screen": "olhar a tela",
+        "calendario_proximos": "ver o calendario",
+        "ajustar_brilho": "ajustar o brilho da tela",
+        "capturar_tela": "tirar print da tela",
+        "info_sistema": "ver informacoes do sistema",
+        "whatsapp_preparar": "preparar mensagens do WhatsApp",
+        "telegram_enviar": "enviar mensagens do Telegram",
     }
 )
 NOME_DESCONHECIDO = "ação desconhecida"
@@ -187,6 +204,10 @@ DESCRICOES_CHAVES: Mapping[str, tuple[str, str]] = types.MappingProxyType(
         CHAVE_TELA: (
             "Olhar a tela",
             "Vê a sua tela só quando você pede, para explicar o que aparece. Nada é gravado.",
+        ),
+        CHAVE_MENSAGENS: (
+            "Enviar mensagens",
+            "Prepara mensagens do WhatsApp e envia mensagens pelo Telegram.",
         ),
     }
 )

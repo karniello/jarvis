@@ -131,6 +131,14 @@ _SEGREDOS: frozenset[str] = frozenset(
 )
 
 
+# ------------------------------------------------------------------ modo local
+DEFAULT_OLLAMA_MODEL = "qwen2.5:3b"
+DEFAULT_WHISPER_MODEL = "base"
+DEFAULT_PIPER_VOZ = "pt_BR-faber-medium"
+DEFAULT_OLLAMA_BASE = "http://127.0.0.1:11434"
+LOCAL_SILENCE_MS = 600
+
+
 def _ler_dotenv(caminho: Path | None) -> dict[str, str]:
     """Le um arquivo .env sem mexer em ``os.environ``; arquivo ausente/ilegivel = vazio."""
     if caminho is None:
@@ -240,6 +248,12 @@ class Settings:
     log_file: Path = field(default_factory=_log_padrao)
     # De onde veio a GEMINI_API_KEY: "ambiente", "projeto", "usuario" ou "" (sem chave).
     api_key_source: str = ""
+    # ---------- modo local (sem internet) ----------
+    local_ollama_model: str = DEFAULT_OLLAMA_MODEL
+    local_whisper_model: str = DEFAULT_WHISPER_MODEL
+    local_piper_voz: str = DEFAULT_PIPER_VOZ
+    local_silence_ms: int = LOCAL_SILENCE_MS
+    local_ollama_base: str = DEFAULT_OLLAMA_BASE
 
     @classmethod
     def from_env(
@@ -317,6 +331,16 @@ class Settings:
             log_detalhado=fontes.valor("JARVIS_LOG_DETALHADO", "" if congelado() else "1")
             in ("1", "true", "sim", "on"),
             api_key_source=origem,
+            # ---------- modo local ----------
+            local_ollama_model=fontes.valor("JARVIS_LOCAL_OLLAMA_MODEL", cls.local_ollama_model),
+            local_whisper_model=fontes.valor(
+                "JARVIS_LOCAL_WHISPER_MODEL", cls.local_whisper_model
+            ),
+            local_piper_voz=fontes.valor("JARVIS_LOCAL_PIPER_VOZ", cls.local_piper_voz),
+            local_silence_ms=fontes.inteiro(
+                "JARVIS_LOCAL_SILENCE_MS", cls.local_silence_ms, 200, 3000
+            ),
+            local_ollama_base=fontes.valor("JARVIS_LOCAL_OLLAMA_BASE", cls.local_ollama_base),
         )
 
     @property

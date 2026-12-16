@@ -27,6 +27,10 @@ VOZES: tuple[tuple[str, str], ...] = (
     ("Leda", "Feminina, jovem"),
     ("Orus", "Masculina, firme"),
     ("Zephyr", "Feminina, clara"),
+    ("Caspis", "Masculina, encorajada"),
+    ("Erato", "Feminina, suave"),
+    ("Ira", "Masculina, seria"),
+    ("Autonoe", "Feminina, brilhante"),
 )
 VOZ_PADRAO = "Charon"
 IDS: tuple[str, ...] = tuple(id_voz for id_voz, _ in VOZES)

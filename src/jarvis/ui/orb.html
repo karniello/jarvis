@@ -1122,6 +1122,21 @@
       primaria: "#2BA79B", escura: "#1E7F7A", clara: "#9FE3DA", destaque: "#F0EEE9", erro: "#FF6B6B",
       ouvindo: "#5FC8BE", pensando: "#9FE3DA", falando: "#F0EEE9",
     },
+    neon: {
+      fundo: "#0a0a1a", superficie: "#1a1a2e", linha: "#16302d", texto: "#00ffff", texto2: "#8800ff",
+      primaria: "#00ffff", escura: "#0088ff", destaque: "#ff00ff", erro: "#ff4444",
+      ouvindo: "#00ffff", pensando: "#ff00ff", falando: "#00ff88",
+    },
+    oceano: {
+      fundo: "#001a33", superficie: "#003366", linha: "#2a4a7a", texto: "#4a90e2", texto2: "#87ceeb",
+      primaria: "#4a90e2", escura: "#1a3a6a", destaque: "#ffffff", erro: "#ff4444",
+      ouvindo: "#4a90e2", pensando: "#87ceeb", falando: "#ffffff",
+    },
+    fogo: {
+      fundo: "#0a0a00", superficie: "#1a1400", linha: "#3a2a00", texto: "#ff4400", texto2: "#ffaa00",
+      primaria: "#ff4400", escura: "#3a0000", destaque: "#ffff00", erro: "#ff4444",
+      ouvindo: "#ff4400", pensando: "#ffaa00", falando: "#ffff00",
+    },
   };
 
   // Cor de cada estado por paleta (indicadores do HUD).
@@ -1134,6 +1149,15 @@
     if (nomePaleta === "aura") {
       return { listening: p.clara, thinking: p.primaria, speaking: p.ouro }[est] || p.texto2;
     }
+    if (nomePaleta === "neon") {
+      return { listening: p.ouvindo, thinking: p.pensando, speaking: p.falando }[est] || p.texto2;
+    }
+    if (nomePaleta === "oceano") {
+      return { listening: p.ouvindo, thinking: p.pensando, speaking: p.falando }[est] || p.texto2;
+    }
+    if (nomePaleta === "fogo") {
+      return { listening: p.ouvindo, thinking: p.pensando, speaking: p.falando }[est] || p.texto2;
+    }
     return { listening: p.primaria, thinking: p.primaria, speaking: p.destaque }[est] || p.texto2;
   }
 
@@ -1144,7 +1168,7 @@
     speaking: { texto: "falando", mistura: 1, agitacao: 0.6 },
     offline: { texto: "sem conexão", mistura: 0, agitacao: 0.05 },
   };
-  const ORDEM = ["galaxia", "globo", "cortex", "reator", "holograma", "mapa", "esfera", "aura", "cerebro"];
+  const ORDEM = ["galaxia", "globo", "cortex", "reator", "holograma", "mapa", "esfera", "aura", "cerebro", "neon", "oceano", "fogo"];
   // Visual de entrada (sem escolha salva ou id desconhecido). Se ele falhar, cai no "globo",
   // o mais simples; se o globo falhar, cai no circulo de RESERVA.
   const PADRAO = "galaxia";

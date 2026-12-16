@@ -24,6 +24,8 @@ from jarvis.tools.lembrete_tools import LembreteTools
 from jarvis.tools.media_tools import MediaTools
 from jarvis.tools.office_tools import OfficeTools
 from jarvis.tools.security import PathGuard
+from jarvis.tools.extra_tools import ExtraTools
+from jarvis.tools.messaging_tools import MessagingTools
 from jarvis.tools.system_tools import SystemTools
 from jarvis.tools.tela_tools import TelaTools
 from jarvis.tools.web_tools import WebTools
@@ -133,6 +135,8 @@ class ToolRegistry:
             self._lembretes,
             MediaTools(),
             TelaTools(),
+            ExtraTools(self._guard),
+            MessagingTools(),
         )
 
         self._tools: dict[str, Callable[..., str]] = {}

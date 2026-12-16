@@ -18,6 +18,7 @@ from jarvis import __version__
 from jarvis.config import Settings
 from jarvis.errors import ConfigError
 from jarvis.logging_setup import caminho_log_padrao, setup_logging
+from jarvis.network import tem_internet
 
 logger = logging.getLogger(__name__)
 
@@ -57,13 +58,13 @@ def _build_parser() -> argparse.ArgumentParser:
     """Cria o parser de argumentos da CLI."""
     parser = argparse.ArgumentParser(
         prog="jarvis",
-        description="Jarvis: assistente pessoal de voz com Gemini.",
+        description="Jarvis: assistente pessoal de voz com Gemini (e modo local sem internet).",
     )
     parser.add_argument(
         "--modo",
-        choices=("orb", "voz", "texto"),
-        default="orb",
-        help="orb (janela animada + voz, padrão), voz (só terminal) ou texto (chat).",
+        choices=("orb", "voz", "texto", "local", "auto"),
+        default="auto",
+        help="orb (janela + voz), voz (só terminal), texto (chat), local (sem internet) ou auto (escolhe sozinho com ou sem rede).",
     )
     parser.add_argument(
         "--criar-atalho",
@@ -99,12 +100,24 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     log_file: Path | None = None
     try:
-        # No modo orb a janela abre mesmo sem chave (ela mesma pede a chave).
-        settings = Settings.from_env(exigir_chave=args.modo != "orb")
-        log_file = setup_logging(settings.log_file)
-        logger.info("Jarvis %s iniciando no modo %s", __version__, args.modo)
+        # Modo automatico: escolhe online ou local com base na conexao.
+        modo = args.modo
+        if modo == "auto":
+            if tem_internet():
+                modo = "orb"
+                _print_safe("Jarvis: internet detectada. Modo online (Gemini).")
+            else:
+                modo = "local"
+                _print_safe("Jarvis: sem internet. Modo local (Ollama + Whisper + Piper).")
 
-        if args.modo == "orb":
+        # No modo orb a janela abre mesmo sem chave (ela mesma pede a chave).
+        # No modo local nao exige chave do Google (usa Ollama local).
+        exigir_chave = modo not in ("orb", "local")
+        settings = Settings.from_env(exigir_chave=exigir_chave)
+        log_file = setup_logging(settings.log_file)
+        logger.info("Jarvis %s iniciando no modo %s (solicitado: %s)", __version__, modo, args.modo)
+
+        if modo == "orb":
             _run_orb(settings)
             return 0
 
@@ -112,10 +125,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         from jarvis.tools import ToolRegistry
 
         registry = ToolRegistry(settings)
-        if args.modo == "texto":
+        if modo == "texto":
             from jarvis.assistants.text_assistant import TextAssistant
 
             TextAssistant(settings, registry).run()
+        elif modo == "local":
+            # Modo local: sem internet, sem chave do Google. Whisper + Ollama + Piper.
+            from jarvis.assistants.local_assistant import LocalAssistant
+
+            asyncio.run(LocalAssistant(settings, registry).run())
         else:
             from jarvis.assistants.live_assistant import LiveAssistant
 

@@ -1,0 +1,7 @@
+# Dependencias adicionais para o MODO LOCAL (sem internet)
+# Instale com: pip install -r requirements-local.txt
+# Requer: Ollama instalado em http://127.0.0.1:11434 com o modelo qwen2.5:3b baixado
+
+faster-whisper>=1.0,<3
+piper-tts>=0.1,<1
+requests>=2.31,<3

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jarvis-sem-hype"
-version = "1.0.0"
-description = "Jarvis: assistente de voz em português com Gemini Live e uma lista fechada de ações seguras no Windows."
+version = "1.1.0-local"
+description = "Jarvis: assistente de voz em portugues com Gemini Live, modo local sem internet e uma lista fechada de acoes seguras no Windows."
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -38,6 +38,11 @@ Issues = "https://github.com/mateusmirandaia/jarvis/issues"
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
+local = [
+    "faster-whisper>=1.0,<3",
+    "piper-tts>=0.1,<1",
+    "requests>=2.31,<3",
+]
 
 [project.scripts]
 jarvis = "jarvis.__main__:main"
