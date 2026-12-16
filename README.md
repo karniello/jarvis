@@ -5,6 +5,10 @@
 ![Windows](https://img.shields.io/badge/sistema-Windows%2010%2F11-0078D6)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
+![Release v1.0](https://img.shields.io/badge/release-v1.0-2ea44f)
+
+![Modo local](https://img.shields.io/badge/modo%20local-100%25%20offline-orange)
+
 Um assistente pessoal que **ouve, conversa e age** no seu computador. Você fala
 "Jarvis, abre a calculadora" ou "cria uma pasta Fotos na área de trabalho" e ele faz,
 respondendo com voz em português, no tom de um mordomo britânico educado.
