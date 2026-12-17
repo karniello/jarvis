@@ -5,12 +5,24 @@
 ![Windows](https://img.shields.io/badge/sistema-Windows%2010%2F11-0078D6)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 
+![Release v1.0](https://img.shields.io/badge/release-v1.0-2ea44f)
+
+![Modo local](https://img.shields.io/badge/modo%20local-100%25%20offline-orange)
+
 Um assistente pessoal que **ouve, conversa e age** no seu computador. Você fala
 "Jarvis, abre a calculadora" ou "cria uma pasta Fotos na área de trabalho" e ele faz,
 respondendo com voz em português, no tom de um mordomo britânico educado.
 
 Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
 (usa a camada gratuita do Google Gemini).
+> **Sobre este repositório:** este é o fork do **Apio Carniello** do
+> [Jarvis original de Mateus Miranda](https://github.com/mateusmirandaia/jarvis).
+> A versão **1.0** deste fork adiciona o **modo local 100% offline** (sem internet
+> e sem chave), **memória de conversa**, **mensagens por WhatsApp e Telegram**,
+> **três visuais novos** (Neon, Oceano e Fogo) e um **instalador para Windows**
+> com atalho automático. Detalhes em
+> [Novidades desta versão](#novidades-desta-versão-v10-do-fork).
+
 
 > Série "Cobram pra te ensinar. Eu ensino de graça."
 
@@ -32,7 +44,7 @@ Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
   Depois, tudo muda pela **engrenagem** no canto de cima. Não precisa editar arquivo nenhum.
 - **8 vozes do Google** para escolher (com botão **Ouvir**) ou, se quiser, uma voz sua do
   ElevenLabs (opcional e paga).
-- **Janela animada com 9 visuais à escolha** (do orb original a um cérebro neural, um reator
+- **Janela animada com 12 visuais à escolha** (do orb original a um cérebro neural, um reator
   de plasma, uma silhueta de luz e uma galáxia que vira cérebro): todos mudam quando ele está
   ouvindo, pensando ou falando e pulsam no ritmo da voz dele. Veja [Visuais](#visuais).
 - **Modo texto** no terminal, para quem não tem microfone ou quer testar rápido.
@@ -64,6 +76,100 @@ Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
   e o detalhe técnico vai para o arquivo de log. Se o Google não responder em 12 segundos
   ou a internet cair, ele avisa com uma fala já gravada (funciona até sem internet) e
   reconecta sozinho.
+
+## Novidades desta versão (v1.0 do fork)
+
+Tudo o que o Jarvis original já fazia continua aqui (veja [O que ele faz](#o-que-ele-faz)).
+Esta versão, mantida por **Apio Carniello**, adiciona:
+
+### Modo local — 100% offline, sem chave e sem internet
+
+O Jarvis pode ouvir, pensar e falar **sem sair do seu computador**, juntando três
+peças abertas:
+
+| Etapa | Peça | O que faz |
+|---|---|---|
+| Ouvir | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) (modelo `base`) | Transforma a sua fala em texto, offline |
+| Pensar | [Ollama](https://ollama.com) com `qwen2.5:3b` | Entende o pedido e escolhe a ferramenta |
+| Falar | [Piper TTS](https://github.com/rhasspy/piper) (voz `pt_BR-faber-medium`) | Transforma a resposta em voz, offline |
+
+As ações continuam passando pela **lista fechada de ferramentas** e pelas
+**permissões** (tudo começa desligado), igual ao modo online.
+
+Para usar:
+
+1. Instale o [Ollama](https://ollama.com) e baixe o modelo:
+
+   ```powershell
+   ollama pull qwen2.5:3b
+   ollama serve
+   ```
+
+2. Instale as dependências do modo local (uma vez só):
+
+   ```powershell
+   pip install -r requirements-local.txt
+   ```
+
+   ou, pelo código, `python -m pip install -e ".[local]"`.
+
+3. Rode:
+
+   ```powershell
+   jarvis --modo local
+   ```
+
+### Modo automático
+
+```powershell
+jarvis --modo auto
+```
+
+O Jarvis detecta se há internet: com conexão, usa o modo online (Gemini); sem
+conexão, cai para o modo local sozinho. É o comportamento padrão ao abrir pelo
+atalho.
+
+### Memória de conversa
+
+O Jarvis agora **lembra do que vocês conversaram**: cada turno (o que você pediu,
+o que ele respondeu e quais ações executou) é gravado localmente em
+`%APPDATA%\Jarvis\memoria.json` (até 200 turnos), junto de "fatos" que ele
+aprende (seu nome, preferências). O histórico recente entra no contexto da IA,
+então dá para continuar uma conversa de onde parou — tudo só no seu computador,
+sem internet.
+
+### WhatsApp e Telegram
+
+Com a permissão **Enviar mensagens** ligada:
+
+- **WhatsApp:** diga *"manda um WhatsApp para 5511999999999 dizendo oi"* — o
+  WhatsApp Web abre com a conversa e a mensagem prontas. **Quem clica em Enviar
+  é você**; o Jarvis nunca envia sozinho.
+- **Telegram:** envia pela Bot API. Crie um bot com o [@BotFather](https://t.me/BotFather)
+  e defina as variáveis `JARVIS_TELEGRAM_TOKEN` e `JARVIS_TELEGRAM_CHAT_ID`
+  (variáveis de ambiente ou `.env`).
+
+### Três visuais novos (12 no total)
+
+Além dos 9 visuais originais, a janela ganhou:
+
+| id | Nome | Como é |
+|---|---|---|
+| `neon` | Neon | Cidade cyberpunk com luzes neon que pulsam no ritmo da voz |
+| `oceano` | Oceano | Ondas que sobem e descem, com reflexo de luz na superfície |
+| `fogo` | Fogo | Chamas dançando no centro, com faíscas que sobem |
+
+### Instalador para Windows e atalho automático
+
+- **`install.bat`** — instalador guiado: confere o Python, instala as
+  dependências (e, se você quiser, as do modo local), cria o atalho na Área de
+  Trabalho e pergunta se o Jarvis deve abrir junto com o Windows.
+- **`INSTALADOR.md`** — guia rápido do instalador, com os modos de uso, o passo
+  a passo do modo local e onde ficam as pastas importantes.
+- **Ferramentas extras** — calendário, brilho da tela, captura de tela e
+  informações do sistema, sempre respeitando as permissões.
+
+---
 
 ## Guia para quem não é programador
 
@@ -122,7 +228,7 @@ de configuração. Você **não** precisa criar nem editar arquivo `.env`.
 
 ### Caminho 1 — Instalador para Windows (recomendado)
 
-> O instalador sai na página de [Releases do GitHub](https://github.com/mateusmirandaia/jarvis/releases)
+> O instalador sai na página de [Releases do GitHub](https://github.com/karniello/jarvis/releases)
 > quando a versão for publicada. Enquanto não houver um `Jarvis-Setup-<versão>.exe` lá, use o
 > caminho 2.
 
@@ -169,7 +275,7 @@ lugar de `python` no passo 3.
 
 - **Com Git:**
   ```powershell
-  git clone https://github.com/mateusmirandaia/jarvis.git
+  git clone https://github.com/karniello/jarvis.git
   cd jarvis
   ```
 - **Sem Git (ZIP):** no GitHub clique em **Code > Download ZIP** e extraia. **Atenção:** a
@@ -278,6 +384,7 @@ reiniciar.
 | **Abrir e fechar programas** | Abrir, listar e fechar aplicativos. |
 | **Abrir sites e pesquisar** | Abrir endereços, pesquisar e **ler páginas e PDFs da internet** para resumir. Só sites públicos: ele recusa endereços da sua rede de casa. O texto do site é tratado como informação, nunca como ordem. |
 | **Preparar e-mails** | Deixar um e-mail pronto no seu programa de e-mail. **Ele nunca envia**: quem clica em Enviar é você. |
+| **Enviar mensagens** | Preparar mensagens no WhatsApp (abre pronto; quem envia é você) e enviar pelo Telegram (Bot API, com o seu bot). |
 | **Lembretes, anotações e som** | Criar lembretes e timers, guardar anotações e controlar o volume e a música do computador. |
 | **Olhar a tela** | Ver a sua tela **só quando você pede** (pela fala ou pelo olho) e explicar o que aparece. A imagem fica só na memória, vai uma vez para o Google e não é gravada. Ele não obedece ordens escritas na tela e não lê senhas nem cartões em voz alta. |
 | **Outros discos** | Mexer fora das suas pastas pessoais (por exemplo no disco `D:` ou num pendrive). Desligado, ele só mexe na sua pasta de usuário (Área de Trabalho, Documentos, Downloads...) e no OneDrive. |
@@ -299,6 +406,9 @@ Editor de Registro, executáveis, scripts e pastas de rede.
 | `jarvis` | O mesmo que o atalho (caminho 2, com o ambiente ativado). |
 | `jarvis --modo voz` | Voz **só no terminal**, mostrando as falas e as ações. Ctrl+C para sair. |
 | `jarvis --modo texto` | Modo **texto** no terminal. Digite `sair` para encerrar. |
+| `jarvis --modo auto` | **Automático** (padrão): online com internet, local sem internet. |
+| `jarvis --modo local` | **100% offline**: Whisper + Ollama + Piper, sem chave do Google. |
+| `jarvis --modo orb` | Janela com voz usando o Gemini (online). |
 | `jarvis --criar-atalho` | Cria o atalho **Jarvis** na Área de Trabalho (abre a janela). |
 | `jarvis --versao` | Mostra a versão instalada. |
 | `python -m jarvis` | Mesmo que `jarvis` (útil se o comando não for encontrado). |
@@ -411,7 +521,7 @@ O que muda na prática:
 
 ## Visuais
 
-A janela do Jarvis tem **9 visuais**. Ele abre na **Galáxia Neural**; para usar outro,
+A janela do Jarvis tem **12 visuais** (9 originais + Neon, Oceano e Fogo, novos nesta versão). Ele abre na **Galáxia Neural**; para usar outro,
 clique em **"Trocar visual"** (canto superior direito) ou em **Escolher visual** na engrenagem:
 aparece a tela **"Escolha o visual do Jarvis"**, com uma prévia animada de cada um. Clique no que
 preferir e ele fica salvo.
@@ -427,6 +537,9 @@ preferir e ele fica salvo.
 | `esfera` | Esfera Holográfica | Esfera dourada de meridianos girando, com um "olho" que respira. |
 | `aura` | Aura | Silhueta de cabeça e ombros feita de luz azul, com um núcleo dourado. |
 | `cerebro` | Globo Cognitivo | Um globo de 760 pontos (ciano e gelo) girando, que se transforma num cérebro (dois hemisférios e cerebelo, com sulcos), com ligações violeta e impulsos âmbar correndo, e volta a ser globo. |
+| `neon` | Neon | Cidade cyberpunk com luzes neon que pulsam no ritmo da voz. |
+| `oceano` | Oceano | Ondas que sobem e descem, com reflexo de luz na superfície. |
+| `fogo` | Fogo | Chamas dançando no centro, com faíscas que sobem. |
 
 A **Galáxia Neural** usa uma paleta própria, a `nuvem`, feita com as cores do ano de 2026:
 **Transformative Teal** (verde-azulado, cor do ano WGSN/Coloro 2026) nos pontos e
@@ -548,6 +661,12 @@ Detalhes em [docs/SEGURANCA.md](docs/SEGURANCA.md). Achou uma falha? Veja [SECUR
 jarvis/
 ├── pyproject.toml            # dependências, versão e o comando "jarvis"
 ├── requirements.txt          # mesmas dependências, para quem prefere pip install -r
+│
+├── requirements-local.txt    # dependências do modo local (Whisper, Piper)
+│
+├── install.bat               # instalador guiado para Windows
+│
+├── INSTALADOR.md             # guia rápido do instalador e dos modos
 ├── .env.example              # modelo de .env (só para o modo avançado)
 ├── CHANGELOG.md              # o que mudou em cada versão
 ├── SECURITY.md               # como reportar uma falha de segurança
@@ -565,6 +684,8 @@ jarvis/
 │   ├── avisos.py             # toca as falas de aviso já gravadas (sem internet)
 │   ├── lembretes.py          # agenda de lembretes e timers (sobrevive a reinícios)
 │   ├── anotacoes.py          # anotações rápidas do Jarvis
+│
+│   ├── memoria.py            # memória de conversa (turnos e fatos, local)
 │   ├── notificacao.py        # notificação do Windows
 │   ├── tela.py               # foto da tela em memória ("olha minha tela")
 │   ├── atualizacao.py        # aviso de versão nova (só lê o GitHub)
@@ -593,7 +714,11 @@ jarvis/
 │   │   ├── media_tools.py    # volume e música (teclas de mídia)
 │   │   ├── tela_tools.py     # olhar a tela quando pedido
 │   │   ├── file_tools.py     # arquivos e pastas, ler arquivos, documento do Word
-│   │   └── office_tools.py   # deixar e-mail pronto (nunca envia)
+│   │   ├── office_tools.py   # deixar e-mail pronto (nunca envia)
+│   │
+│   │   ├── extra_tools.py    # calendário, brilho, captura de tela, info do sistema
+│   │
+│   │   └── messaging_tools.py # WhatsApp (prepara) e Telegram (Bot API)
 │   └── assistants/
 │       ├── observer.py       # eventos para a interface (estado, volume, legendas)
 │       ├── voice_output.py   # quem fala: voz do Google ou do ElevenLabs
@@ -601,7 +726,9 @@ jarvis/
 │       ├── audio.py          # microfone e alto-falante (pyaudio)
 │       ├── buffer_fala.py    # pré-buffer para a voz não engasgar
 │       ├── live_assistant.py # modo voz (Gemini Live)
-│       └── text_assistant.py # modo texto
+│       ├── text_assistant.py # modo texto
+│       │
+│       └── local_assistant.py # modo local: Whisper + Ollama + Piper
 ├── packaging/                # instalador: PyInstaller (jarvis.spec), Inno Setup (jarvis.iss), build.ps1
 ├── scripts/
 │   ├── gerar_amostras_voz.py # gera as amostras das 8 vozes (uma vez, antes do instalador)
@@ -644,7 +771,11 @@ O Jarvis é código aberto: quem quiser pode pegar uma destas ideias e mandar um
 Antes, vale passar pelo [curso por dentro do Jarvis](docs/curso/index.html): ele mostra onde
 fica cada peça.
 
-### 1. Modo local (sem internet e sem chave)
+### 1. Modo local (sem internet e sem chave) — ✅ implementado nesta versão
+
+> **Atualização (v1.0 deste fork):** o modo local descrito abaixo já está
+> implementado em `src/jarvis/assistants/local_assistant.py` (Whisper + Ollama +
+> Piper). O texto original da ideia fica como registro de como ele foi pensado.
 
 Hoje o Jarvis usa o **Gemini Live**, que ouve, pensa, executa as ações e responde falando,
 tudo numa conexão só e em tempo real, com camada grátis. Um **modo local** rodaria tudo no
@@ -724,6 +855,12 @@ nova fora da lista fechada de ferramentas e nada de enfraquecer as permissões.
   atual no Google AI Studio e ajuste `GEMINI_LIVE_MODEL` (veja [Avançado](#avançado-desenvolvedores)).
 
 ## Créditos e aviso
+
+- **Projeto original:** [Jarvis](https://github.com/mateusmirandaia/jarvis), de
+  **Mateus Miranda** — o assistente, o guia, o curso e a base de código.
+- **Este fork (v1.0):** **Apio Carniello** — modo local offline, memória de
+  conversa, WhatsApp/Telegram, visuais Neon/Oceano/Fogo e o instalador para
+  Windows.
 
 "Jarvis" é só um apelido. Este projeto **não é afiliado à Marvel, à Disney nem ao Google**.
 A voz padrão é uma voz pronta do Google (não clonada de ator) e o visual é original.
