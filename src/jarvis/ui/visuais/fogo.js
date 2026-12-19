@@ -1,3 +1,7 @@
+// Jarvis (fork) — visual Fogo.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 // Visual "Fogo": chamas que dançam no centro, com faíscas que sobem.
 const canvas = document.getElementById('orb');
 const ctx = canvas.getContext('2d');

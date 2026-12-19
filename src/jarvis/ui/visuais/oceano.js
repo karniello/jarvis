@@ -1,3 +1,7 @@
+// Jarvis (fork) — visual Oceano.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 // Visual "Oceano": ondas que sobem e descem, com refletor de luz na superficie.
 const canvas = document.getElementById('orb');
 const ctx = canvas.getContext('2d');
