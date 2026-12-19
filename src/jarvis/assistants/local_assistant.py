@@ -1,3 +1,7 @@
+# Jarvis (fork) — modo local 100% offline (Ollama + Whisper + Piper).
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 """Jarvis em modo LOCAL: sem internet, sem chave do Google.
 
 Três peças rodam no seu proprio computador:

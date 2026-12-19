@@ -15,7 +15,7 @@ respondendo com voz em português, no tom de um mordomo britânico educado.
 
 Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
 (usa a camada gratuita do Google Gemini).
-> **Sobre este repositório:** este é o fork do **Apio Carniello** do
+> **Sobre este repositório:** este é o fork de **Ápio Carniello e Silva** (empresa **Marion**) do
 > [Jarvis original de Mateus Miranda](https://github.com/mateusmirandaia/jarvis).
 > A versão **1.0** deste fork adiciona o **modo local 100% offline** (sem internet
 > e sem chave), **memória de conversa**, **mensagens por WhatsApp e Telegram**,
@@ -80,7 +80,7 @@ Feito para quem está começando: tudo explicado passo a passo, sem pagar nada
 ## Novidades desta versão (v1.0 do fork)
 
 Tudo o que o Jarvis original já fazia continua aqui (veja [O que ele faz](#o-que-ele-faz)).
-Esta versão, mantida por **Apio Carniello**, adiciona:
+Esta versão, mantida por **Ápio Carniello e Silva** (Marion), adiciona:
 
 ### Modo local — 100% offline, sem chave e sem internet
 
@@ -858,7 +858,7 @@ nova fora da lista fechada de ferramentas e nada de enfraquecer as permissões.
 
 - **Projeto original:** [Jarvis](https://github.com/mateusmirandaia/jarvis), de
   **Mateus Miranda** — o assistente, o guia, o curso e a base de código.
-- **Este fork (v1.0):** **Apio Carniello** — modo local offline, memória de
+- **Este fork (v1.0):** **Ápio Carniello e Silva (Marion)** — modo local offline, memória de
   conversa, WhatsApp/Telegram, visuais Neon/Oceano/Fogo e o instalador para
   Windows.
 
