@@ -1,3 +1,7 @@
+# Jarvis (fork) — ferramentas extras: calendário, brilho, captura de tela, info do sistema.
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 """Ferramentas extras do Jarvis: calendario, brilho, captura de tela, info do sistema.
 
 Estas acoes tambem respeitam as permissoes (tudo comeca desligado) e o PathGuard.
