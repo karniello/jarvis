@@ -1,4 +1,8 @@
 @echo off
+rem Jarvis (fork) — instalador para Windows.
+rem Autor: Ápio Carniello e Silva
+rem Empresa: Marion
+rem Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 chcp 65001 >nul
 title Instalador do Jarvis
 

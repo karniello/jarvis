@@ -1,3 +1,7 @@
+// Jarvis (fork) — visual Neon.
+// Autor: Ápio Carniello e Silva
+// Empresa: Marion
+// Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 // Visual "Neon": cidade cyberpunk com luzes neon que pulsam ao ritmo da voz.
 const canvas = document.getElementById('orb');
 const ctx = canvas.getContext('2d');

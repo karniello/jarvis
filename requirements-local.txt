@@ -1,3 +1,7 @@
+# Jarvis (fork) — dependências do modo local.
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 # Dependencias adicionais para o MODO LOCAL (sem internet)
 # Instale com: pip install -r requirements-local.txt
 # Requer: Ollama instalado em http://127.0.0.1:11434 com o modelo qwen2.5:3b baixado

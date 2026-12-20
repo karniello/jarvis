@@ -1,3 +1,7 @@
+# Jarvis (fork) — memória de conversa salva localmente.
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 """Memoria de conversa do Jarvis.
 
 Armazena localmente (sem internet) tudo o que o senhor e o Jarvis conversaram,

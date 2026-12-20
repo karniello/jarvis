@@ -1,5 +1,7 @@
 # Instalador do Jarvis - Guia Rapido
 
+> Autor: Ápio Carniello e Silva — Marion (fork do Jarvis de Mateus Miranda, licença MIT).
+
 ## O que foi instalado
 
 O Jarvis agora inclui:

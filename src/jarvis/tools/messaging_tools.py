@@ -1,3 +1,7 @@
+# Jarvis (fork) — mensagens por WhatsApp e Telegram, sempre com permissão.
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 """Ferramentas de mensagens: WhatsApp e Telegram.
 
 Seguem a regra de seguranca do Jarvis: nada e enviado automaticamente sem

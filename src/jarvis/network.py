@@ -1,3 +1,7 @@
+# Jarvis (fork) — detecção de internet para alternância online/offline.
+# Autor: Ápio Carniello e Silva
+# Empresa: Marion
+# Projeto original: Jarvis, de Mateus Miranda (mateusmirandaia/jarvis) — licença MIT.
 """Detecção de conexão com a internet.
 
 Permite ao Jarvis escolher automaticamente entre o modo online (Gemini) e o
