@@ -26,6 +26,7 @@ from jarvis.tools.office_tools import OfficeTools
 from jarvis.tools.security import PathGuard
 from jarvis.tools.extra_tools import ExtraTools
 from jarvis.tools.messaging_tools import MessagingTools
+from jarvis.tools.rea_tools import REATools
 from jarvis.tools.system_tools import SystemTools
 from jarvis.tools.tela_tools import TelaTools
 from jarvis.tools.web_tools import WebTools
@@ -137,6 +138,7 @@ class ToolRegistry:
             TelaTools(),
             ExtraTools(self._guard),
             MessagingTools(),
+            REATools(self._guard),
         )
 
         self._tools: dict[str, Callable[..., str]] = {}

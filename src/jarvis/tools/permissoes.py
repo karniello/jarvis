@@ -4,7 +4,7 @@ Modelo (nomes fixos, guardado em ``preferencias.json`` na chave ``"permissoes"``
 
     {"arquivos": "nenhum" | "ler" | "ler_gravar" | "ler_gravar_excluir",
      "apps": bool, "internet": bool, "email": bool, "outros_drives": bool,
-     "dia_a_dia": bool, "tela": bool}
+     "dia_a_dia": bool, "tela": bool, "rea": bool}
 
 Regras:
 - PADRAO TUDO DESLIGADO. Sem chave no arquivo, arquivo corrompido ou valor estranho: desligado.
@@ -34,6 +34,7 @@ CHAVE_OUTROS_DRIVES = "outros_drives"
 CHAVE_DIA_A_DIA = "dia_a_dia"
 CHAVE_TELA = "tela"
 CHAVE_MENSAGENS = "mensagens"
+CHAVE_REA = "rea"
 
 # Niveis de Arquivos, do menor para o maior (cada um inclui os anteriores).
 NIVEIS_ARQUIVOS: tuple[str, ...] = ("nenhum", "ler", "ler_gravar", "ler_gravar_excluir")
@@ -45,6 +46,7 @@ CHAVES_BOOL: tuple[str, ...] = (
     CHAVE_DIA_A_DIA,
     CHAVE_TELA,
     CHAVE_MENSAGENS,
+    CHAVE_REA,
 )
 CHAVES: tuple[str, ...] = (CHAVE_ARQUIVOS, *CHAVES_BOOL)
 
@@ -58,6 +60,7 @@ PADRAO: Mapping[str, Any] = types.MappingProxyType(
         CHAVE_DIA_A_DIA: False,
         CHAVE_TELA: False,
         CHAVE_MENSAGENS: False,
+        CHAVE_REA: False,
     }
 )
 
@@ -114,6 +117,13 @@ EXIGENCIAS: Mapping[str, tuple[str, Any] | None] = types.MappingProxyType(
         # mensagens
         "whatsapp_preparar": (CHAVE_MENSAGENS, True),
         "telegram_enviar": (CHAVE_MENSAGENS, True),
+        # engenharia reversa / criacao de aplicativos
+        "rea_listar_modulos": None,  # sempre liberada (só informa o que existe)
+        "rea_analisar_arquivo": (CHAVE_REA, True),
+        "rea_extrair_strings": (CHAVE_REA, True),
+        "rea_descompilar_python": (CHAVE_REA, True),
+        "rea_criar_aplicativo": (CHAVE_REA, True),
+        "rea_listar_aplicativos": (CHAVE_REA, True),
     }
 )
 
@@ -153,6 +163,12 @@ NOMES_AMIGAVEIS: Mapping[str, str] = types.MappingProxyType(
         "info_sistema": "ver informacoes do sistema",
         "whatsapp_preparar": "preparar mensagens do WhatsApp",
         "telegram_enviar": "enviar mensagens do Telegram",
+        "rea_listar_modulos": "ver modulos de engenharia reversa",
+        "rea_analisar_arquivo": "analisar executaveis e bibliotecas",
+        "rea_extrair_strings": "extrair texto de binarios",
+        "rea_descompilar_python": "desmontar codigo Python",
+        "rea_criar_aplicativo": "criar novos aplicativos",
+        "rea_listar_aplicativos": "ver aplicativos criados",
     }
 )
 NOME_DESCONHECIDO = "ação desconhecida"
@@ -208,6 +224,10 @@ DESCRICOES_CHAVES: Mapping[str, tuple[str, str]] = types.MappingProxyType(
         CHAVE_MENSAGENS: (
             "Enviar mensagens",
             "Prepara mensagens do WhatsApp e envia mensagens pelo Telegram.",
+        ),
+        CHAVE_REA: (
+            "Engenharia reversa e aplicativos",
+            "Analisa executaveis, bibliotecas e codigo Python; cria novos aplicativos nas suas pastas pessoais.",
         ),
     }
 )
